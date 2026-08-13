@@ -1,0 +1,23 @@
+# Opcional: sobe só o wppconnect se ainda não tiver nenhum.
+# Em produção use o wppconnect do Meridian — este arquivo não é necessário.
+#
+#   docker compose -f docker-compose.wpp.yml up -d
+
+services:
+  wppconnect:
+    image: wppconnect/server:latest
+    container_name: ia-departamentos-wpp
+    ports:
+      - "21465:21465"
+    environment:
+      - SECRET_KEY=${WPP_SECRET_KEY:-CHANGE_ME_STRONG_KEY}
+      - PORT=21465
+      - START_ALL_SESSION=true
+    volumes:
+      - wpp_tokens:/usr/src/wpp-server/tokens
+      - wpp_userData:/usr/src/wpp-server/userDataDir
+    restart: unless-stopped
+
+volumes:
+  wpp_tokens:
+  wpp_userData:

@@ -1,0 +1,40 @@
+services:
+  app:
+    container_name: ia-departamentos
+
+    build:
+      context: .
+
+    ports:
+      - "3009:3004"
+
+    env_file:
+      - ./.env
+
+    environment:
+      NODE_ENV: production
+      PORT: 3004
+      TZ: America/Sao_Paulo
+      LOGS_DIR: /app/Logs
+      PUBLIC_BASE_PATH: /formulario
+      # Em grupoalvim.com.br /api é FreeControl — API deste app via sytes (CORS aberto)
+      PUBLIC_API_ORIGIN: https://grupoalvimit.sytes.net
+
+      # Força rede Docker (não use o localhost do .env de desenvolvimento)
+      WPP_HOST: http://vision-check-wpp
+      WPP_PORT: "21465"
+      WPP_ENABLED: "true"
+      WPP_SKIP_NUMBER_CHECK: "true"
+
+    volumes:
+      - ./Logs:/app/Logs
+
+    restart: unless-stopped
+
+    networks:
+      - wpp-net
+
+networks:
+  wpp-net:
+    name: ${WPP_DOCKER_NETWORK:-vision-check-net}
+    external: true

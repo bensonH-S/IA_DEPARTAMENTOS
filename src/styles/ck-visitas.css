@@ -1,0 +1,712 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@500;600;700;800&display=swap');
+
+/* Visitas mobile — mesmo modelo visual do checklist (.ck-start) */
+.ck-visitas {
+  --ck-navy: #1b2a6b;
+  --ck-navy-deep: #0f1a45;
+  --ck-orange: #e8520a;
+  --ck-paper: #f3f1ec;
+  --ck-ink: #142048;
+  --ck-pad-x: clamp(14px, 4.2vw, 20px);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ck-paper);
+  color: var(--ck-ink);
+  font-family: Manrope, system-ui, sans-serif;
+  overflow: hidden;
+  padding-bottom: var(--app-tabbar-offset, 0px);
+}
+
+.ck-visitas *,
+.ck-visitas *::before,
+.ck-visitas *::after {
+  box-sizing: border-box;
+}
+
+.ck-visitas__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.ck-visitas__stage {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) var(--ck-pad-x) 28px;
+  background: linear-gradient(155deg, var(--ck-navy-deep) 0%, var(--ck-navy) 52%, #243987 100%);
+  color: #fff;
+}
+
+.ck-visitas__glow {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(8px);
+}
+
+.ck-visitas__glow--a {
+  width: 220px;
+  height: 220px;
+  top: -70px;
+  right: -50px;
+  background: radial-gradient(circle, rgba(232, 82, 10, 0.55) 0%, transparent 68%);
+}
+
+.ck-visitas__glow--b {
+  width: 180px;
+  height: 180px;
+  bottom: -40px;
+  left: -40px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+}
+
+.ck-visitas__mesh {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(180deg, #000 20%, transparent 95%);
+  pointer-events: none;
+}
+
+.ck-visitas__stage-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.ck-visitas__hero-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ck-visitas__mark-text {
+  margin: 0 0 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ck-visitas__title {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2.45rem, 10.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.96;
+}
+
+.ck-visitas__title--oneline {
+  white-space: nowrap;
+  font-size: clamp(2.45rem, 10.5vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.ck-visitas__mark-icon {
+  width: clamp(64px, 18vw, 78px);
+  height: clamp(64px, 18vw, 78px);
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ck-visitas__sub {
+  margin: 12px 0 0;
+  max-width: 30ch;
+  font-size: clamp(0.84rem, 3.6vw, 0.95rem);
+  line-height: 1.4;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ck-visitas__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ck-visitas__metric {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+}
+
+.ck-visitas__metric strong {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #fff;
+}
+
+.ck-visitas__metric span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.ck-visitas__sheet {
+  position: relative;
+  z-index: 2;
+  margin-top: -16px;
+  flex: 1 1 auto;
+  width: 100%;
+  padding: 18px var(--ck-pad-x) 20px;
+  border-radius: 22px 22px 0 0;
+  background: var(--ck-paper);
+  box-shadow: 0 -12px 40px rgba(15, 26, 69, 0.18);
+}
+
+.ck-visitas__seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: rgba(27, 42, 107, 0.06);
+  border: 1px solid rgba(27, 42, 107, 0.1);
+}
+
+.ck-visitas__seg-btn {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ck-navy);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ck-visitas__seg-btn.is-on {
+  background: var(--ck-orange);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(232, 82, 10, 0.3);
+}
+
+.ck-visitas__section {
+  margin: 4px 2px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(20, 32, 72, 0.5);
+}
+
+.ck-visitas__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ck-visitas__card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 10px;
+  width: 100%;
+  padding: 12px 10px;
+  border: 1.5px solid transparent;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(20, 32, 72, 0.04);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ck-visitas__card:active {
+  transform: scale(0.985);
+}
+
+.ck-visitas__card.is-draft {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.ck-visitas__card.is-done {
+  border-color: rgba(27, 42, 107, 0.08);
+}
+
+.ck-visitas__mono {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: rgba(27, 42, 107, 0.08);
+  color: var(--ck-navy);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.ck-visitas__card.is-draft .ck-visitas__mono {
+  background: var(--ck-orange);
+  color: #fff;
+}
+
+.ck-visitas__copy {
+  min-width: 0;
+}
+
+.ck-visitas__copy strong {
+  display: block;
+  font-size: clamp(0.9rem, 3.8vw, 0.98rem);
+  font-weight: 800;
+  color: var(--ck-ink);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ck-visitas__copy small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: rgba(20, 32, 72, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ck-visitas__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ck-visitas__chip {
+  display: inline-flex;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ck-visitas__chip--ok {
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.ck-visitas__chip--warn {
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.ck-visitas__chip--navy {
+  color: var(--ck-navy);
+  background: rgba(27, 42, 107, 0.08);
+  border: 1px solid rgba(27, 42, 107, 0.12);
+}
+
+.ck-visitas__chip--fail {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid rgba(185, 28, 28, 0.3);
+}
+
+/* Relatório — topo fixo; só a folha (categorias/respostas) rola */
+.ck-visitas--relatorio {
+  padding-bottom: 0;
+}
+
+.ck-visitas--relatorio .ck-visitas__stage {
+  flex-shrink: 0;
+}
+
+.ck-visitas--relatorio .ck-visitas__sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: calc(20px + var(--app-tabbar-offset, 0px));
+}
+
+/* Lista de visitas — hero + abas fixos; só o histórico rola */
+.ck-visitas--lista {
+  padding-bottom: 0;
+}
+
+.ck-visitas--lista .ck-visitas__stage {
+  flex-shrink: 0;
+}
+
+.ck-visitas--lista .ck-visitas__sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.ck-visitas--lista .ck-visitas__seg {
+  flex-shrink: 0;
+}
+
+.ck-visitas--lista .ck-visitas__sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: calc(20px + var(--app-tabbar-offset, 0px));
+}
+
+.ck-visitas__toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ck-visitas__toolbar-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ck-visitas__mark-text--toolbar {
+  margin: 0 0 6px;
+}
+
+.ck-visitas__title--toolbar {
+  /* mesmo tamanho do título immersive */
+  font-size: clamp(2.45rem, 10.5vw, 3.25rem);
+  line-height: 0.96;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.ck-visitas__toolbar-spacer {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ck-visitas__toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ck-visitas__toolbar-actions--with-logo {
+  margin-left: auto;
+}
+
+.ck-visitas__toolbar-logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ck-visitas__back,
+.ck-visitas__pdf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ck-visitas__back:active,
+.ck-visitas__pdf:active {
+  transform: scale(0.96);
+}
+
+.ck-visitas__pdf:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.ck-visitas__metric--accent {
+  background: rgba(232, 82, 10, 0.28);
+  border-color: rgba(232, 82, 10, 0.45);
+}
+
+.ck-visitas__auditor-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ck-visitas__auditor-line span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ck-visitas__auditor-line strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.ck-visitas__auditor-line em {
+  flex: 1 1 100%;
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.ck-visitas__bar {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(27, 42, 107, 0.1);
+  box-shadow: 0 1px 0 rgba(20, 32, 72, 0.04);
+}
+
+.ck-visitas__bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ck-visitas__bar-head strong {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ck-navy);
+}
+
+.ck-visitas__bar-head span {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.ck-visitas__bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(27, 42, 107, 0.08);
+  overflow: hidden;
+}
+
+.ck-visitas__bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ck-visitas__cat-block {
+  margin-bottom: 8px;
+}
+
+.ck-visitas__cat {
+  margin: 4px 2px 10px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ck-navy);
+  letter-spacing: -0.01em;
+}
+
+.ck-visitas__card--rel {
+  align-items: flex-start;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+}
+
+.ck-visitas__card--rel .ck-visitas__copy strong {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.ck-visitas__card--rel .ck-visitas__copy small {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  margin-top: 4px;
+}
+
+.ck-visitas__photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ck-visitas__photo-btn {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ck-visitas__photos img,
+.ck-visitas__photo-btn img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid rgba(27, 42, 107, 0.12);
+  display: block;
+}
+
+.ck-visitas__photo-btn:active img {
+  opacity: 0.85;
+}
+
+.ck-visitas__nc {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fef2f2;
+  border: 1px solid rgba(185, 28, 28, 0.2);
+  border-left: 3px solid #b91c1c;
+}
+
+.ck-visitas__nc strong {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #b91c1c;
+  margin-bottom: 4px;
+}
+
+.ck-visitas__nc p {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(20, 32, 72, 0.7);
+  line-height: 1.35;
+}
+
+.ck-visitas__empty {
+  padding: 28px 18px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px dashed rgba(27, 42, 107, 0.18);
+  background: rgba(255, 255, 255, 0.7);
+  color: rgba(20, 32, 72, 0.55);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ck-visitas__cta {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ck-orange);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  text-decoration: none;
+  text-align: center;
+  line-height: 48px;
+  box-shadow: 0 8px 22px rgba(232, 82, 10, 0.35);
+}
+
+.ck-visitas__cta:active {
+  transform: scale(0.985);
+}
+
+.ck-visitas__card-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.ck-visitas__card-wrap .ck-visitas__card {
+  flex: 1;
+  min-width: 0;
+}
+
+.ck-visitas__del {
+  flex-shrink: 0;
+  width: 44px;
+  border: 0;
+  border-radius: 0 14px 14px 0;
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.ck-visitas__anim {
+  animation: ck-visitas-up 0.45s ease both;
+}
+
+.ck-visitas__anim--1 { animation-delay: 0.02s; }
+.ck-visitas__anim--2 { animation-delay: 0.08s; }
+.ck-visitas__anim--3 { animation-delay: 0.14s; }
+.ck-visitas__anim--4 { animation-delay: 0.18s; }
+
+@keyframes ck-visitas-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

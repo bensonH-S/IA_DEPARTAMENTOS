@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --color-navy: #1b2a6b;
+  --color-navy-soft: #243987;
+  --color-orange: #e8520a;
+  --color-orange-deep: #cf4909;
+  --color-lavender: #f3f1ec;
+  --color-foam: #f9fafb;
+  --color-ink: #142048;
+  --color-muted: #6b7280;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: #f3f1ec;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stagger-1 { animation-delay: 0.06s; }
+.stagger-2 { animation-delay: 0.12s; }
+
+.page-shell {
+  min-height: 100vh;
+}
+
+.dept-link {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.dept-link:hover {
+  transform: translateX(4px);
+  background: rgba(27, 42, 107, 0.04);
+}
+
+.dept-link:focus-visible {
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 3px rgba(232, 82, 10, 0.15);
+}
+
+.btn-primary {
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--color-orange-deep);
+  box-shadow: 0 8px 18px rgba(232, 82, 10, 0.25);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Botões brancos / outline — mãozinha + cor no hover (todo o portal) */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+button.rounded-lg.border:not([class*='bg-orange']):not([class*='bg-red-6']) {
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+button.rounded-lg.border:not([class*='bg-orange']):not([class*='bg-red-6']):not([class*='border-red']):not([class*='border-amber']):not([class*='bg-amber']):hover:not(:disabled) {
+  background-color: rgba(27, 42, 107, 0.06);
+  border-color: rgba(27, 42, 107, 0.28);
+  color: var(--color-navy);
+}
+
+button.rounded-lg.border[class*='border-red']:hover:not(:disabled),
+button.rounded-lg.border[class*='bg-red']:hover:not(:disabled) {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+button.rounded-lg.border[class*='border-amber']:hover:not(:disabled),
+button.rounded-lg.border[class*='bg-amber']:hover:not(:disabled) {
+  background-color: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+a.btn-primary,
+a[class*='bg-orange'] {
+  cursor: pointer;
+}
+
+button[class*='bg-orange']:not(.btn-primary):hover:not(:disabled) {
+  background-color: var(--color-orange-deep);
+}
+
+button.flex.w-full.items-center:hover:not(:disabled) {
+  background-color: rgba(27, 42, 107, 0.03);
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid rgba(27, 42, 107, 0.08);
+}

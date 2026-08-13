@@ -1,0 +1,1 @@
+{"success":false,"message":"Sessão não autenticada. Por favor, faça login.","error_code":"UNAUTHENTICATED"}

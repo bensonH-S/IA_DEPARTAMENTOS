@@ -1,0 +1,740 @@
+export type FieldType = 'text' | 'textarea' | 'select' | 'multiselect' | 'scale'
+
+export type FormField = {
+  id: string
+  label: string
+  hint?: string
+  type: FieldType
+  required?: boolean
+  options?: string[]
+  placeholder?: string
+}
+
+export type Department = {
+  id: string
+  name: string
+  short: string
+  blurb: string
+  accent: string
+  fields: FormField[]
+}
+
+const commonIntro: FormField[] = [
+  {
+    id: 'nome',
+    label: 'Seu nome',
+    type: 'text',
+    required: true,
+    placeholder: 'Nome completo',
+  },
+  {
+    id: 'contato',
+    label: 'E-mail ou WhatsApp',
+    type: 'text',
+    required: true,
+    placeholder: 'Para eventual esclarecimento',
+  },
+  {
+    id: 'unidade',
+    label: 'Unidade / região / área',
+    type: 'text',
+    placeholder: 'Ex.: Regional Sul, Matriz, Loja X',
+  },
+]
+
+const commonClose: FormField[] = [
+  {
+    id: 'prioridade',
+    label: 'Se pudesse ter só 3 coisas no sistema no primeiro mês, quais seriam?',
+    type: 'textarea',
+    required: true,
+    placeholder: 'Liste as 3 prioridades em ordem',
+  },
+  {
+    id: 'ideias_livres',
+    label: 'Ideias livres, frustrações ou exemplos de como gostaria que a IA ajudasse no dia a dia',
+    type: 'textarea',
+    placeholder: 'Conte como se estivesse explicando para alguém que vai construir a ferramenta',
+  },
+  {
+    id: 'urgencia',
+    label: 'Quão urgente é resolver isso no seu setor?',
+    type: 'scale',
+    required: true,
+    options: ['1', '2', '3', '4', '5'],
+    hint: '1 pode esperar · 3 importante · 5 crítico agora',
+  },
+]
+
+export const departments: Department[] = [
+  {
+    id: 'rh',
+    name: 'Recursos Humanos',
+    short: 'RH',
+    blurb: 'Pessoas, processos, recrutamento e clima.',
+    accent: '#14605b',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'rotina',
+        label: 'Quais processos de RH mais consomem tempo hoje?',
+        type: 'multiselect',
+        required: true,
+        options: [
+          'Admissão / demissão',
+          'Folha e benefícios',
+          'Recrutamento e seleção',
+          'Avaliação de desempenho',
+          'Treinamentos',
+          'Controle de ponto / ausências',
+          'Comunicação interna',
+          'Outro',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'Qual é a maior dor do RH hoje que um sistema com IA poderia aliviar?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'info_falta',
+        label: 'Que informações sobre colaboradores ou setores você gostaria de ter na ponta dos dedos?',
+        type: 'textarea',
+      },
+      {
+        id: 'ia_uso',
+        label: 'Como imagina a IA ajudando o RH?',
+        type: 'multiselect',
+        options: [
+          'Triagem de currículos',
+          'Respostas a dúvidas de colaboradores',
+          'Alertas de turnover / risco',
+          'Sugestão de treinamentos',
+          'Geração de comunicados',
+          'Análise de clima',
+          'Outro',
+        ],
+      },
+      {
+        id: 'relatorios',
+        label: 'Quais relatórios ou indicadores de RH são essenciais?',
+        type: 'textarea',
+        placeholder: 'Ex.: headcount, absenteísmo, tempo de contratação…',
+      },
+      {
+        id: 'integracoes',
+        label: 'Quais sistemas o RH já usa e precisam integrar?',
+        type: 'text',
+        placeholder: 'Ex.: folha, ponto, ATS…',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'financeiro',
+    name: 'Financeiro',
+    short: 'Financeiro',
+    blurb: 'Caixa, custos, aprovações e previsibilidade.',
+    accent: '#0b3d3a',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'rotina',
+        label: 'Quais atividades financeiras mais geram retrabalho?',
+        type: 'multiselect',
+        required: true,
+        options: [
+          'Contas a pagar / receber',
+          'Conciliação bancária',
+          'Fluxo de caixa',
+          'Orçamento vs realizado',
+          'Aprovação de despesas',
+          'Notas fiscais / impostos',
+          'Relatórios gerenciais',
+          'Outro',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'Qual decisão financeira fica travada por falta de informação rápida?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'alertas',
+        label: 'Que alertas automáticos seriam valiosos?',
+        type: 'multiselect',
+        options: [
+          'Atraso de pagamento',
+          'Estouro de orçamento',
+          'Caixa baixo',
+          'Despesa fora do padrão',
+          'Vencimentos próximos',
+          'Inconsistência de lançamento',
+        ],
+      },
+      {
+        id: 'ia_uso',
+        label: 'Onde a IA ajudaria mais no financeiro?',
+        type: 'multiselect',
+        options: [
+          'Classificação de despesas',
+          'Previsão de caixa',
+          'Resumo executivo diário',
+          'Detecção de anomalias',
+          'Explicação de desvios',
+          'Outro',
+        ],
+      },
+      {
+        id: 'visoes',
+        label: 'Que visões precisa: por unidade, regional, centro de custo, projeto?',
+        type: 'textarea',
+      },
+      {
+        id: 'integracoes',
+        label: 'Sistemas / ERPs atuais a integrar',
+        type: 'text',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'auditoria',
+    name: 'Auditoria',
+    short: 'Auditoria',
+    blurb: 'Controles, conformidade e rastreabilidade.',
+    accent: '#1a4a5c',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'escopo',
+        label: 'Quais áreas mais precisam de auditoria contínua?',
+        type: 'multiselect',
+        required: true,
+        options: [
+          'Financeiro',
+          'Operações / delivery',
+          'Qualidade',
+          'RH / folha',
+          'Compras',
+          'TI / acessos',
+          'Compliance / normas',
+          'Outro',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'O que torna a auditoria lenta ou incompleta hoje?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'evidencias',
+        label: 'Que evidências / rastros o sistema deveria guardar automaticamente?',
+        type: 'textarea',
+      },
+      {
+        id: 'ia_uso',
+        label: 'Como a IA poderia apoiar a auditoria?',
+        type: 'multiselect',
+        options: [
+          'Priorizar riscos',
+          'Cruzar dados entre setores',
+          'Sinalizar desvios de processo',
+          'Gerar checklists',
+          'Resumir achados',
+          'Sugerir planos de ação',
+        ],
+      },
+      {
+        id: 'normas',
+        label: 'Normas, políticas ou checklists que precisam estar no sistema',
+        type: 'textarea',
+      },
+      {
+        id: 'acesso',
+        label: 'Quem deve ver relatórios de auditoria e com que restrição?',
+        type: 'textarea',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'diretoria',
+    name: 'Diretoria',
+    short: 'Diretoria',
+    blurb: 'Visão consolidada e decisões estratégicas.',
+    accent: '#0f2f2c',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'decisoes',
+        label: 'Quais decisões a diretoria toma semanalmente e que dados faltam?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'painel',
+        label: 'O que precisa aparecer em um painel executivo diário?',
+        type: 'multiselect',
+        options: [
+          'Faturamento / meta',
+          'Custos e margem',
+          'Operação / delivery',
+          'Qualidade / reclamações',
+          'Pessoas / absenteísmo',
+          'Riscos / auditoria',
+          'Marketing / pipeline',
+          'Manutenção / indisponibilidade',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'Qual informação chega tarde demais ou distorcida hoje?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'ia_uso',
+        label: 'Como a IA deveria apoiar a diretoria?',
+        type: 'multiselect',
+        options: [
+          'Briefing matinal automático',
+          'Comparar regionais',
+          'Alertar anomalias',
+          'Simular cenários',
+          'Resumir reuniões / atas',
+          'Outro',
+        ],
+      },
+      {
+        id: 'governanca',
+        label: 'Regras de aprovação ou governança que o sistema precisa respeitar',
+        type: 'textarea',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'ceo',
+    name: 'CEO',
+    short: 'CEO',
+    blurb: 'Prioridade, visão e resultado do negócio.',
+    accent: '#082826',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'objetivo',
+        label: 'Qual o principal resultado que este sistema de IA deve gerar para a empresa?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'dor',
+        label: 'O que mais atrapalha sua capacidade de enxergar a operação em tempo real?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'setores_criticos',
+        label: 'Quais setores devem ser priorizados na 1ª versão?',
+        type: 'multiselect',
+        options: [
+          'RH',
+          'Financeiro',
+          'Auditoria',
+          'Delivery',
+          'Qualidade',
+          'Marketing',
+          'Manutenção',
+          'Regionais',
+          'Gestores',
+        ],
+      },
+      {
+        id: 'ia_uso',
+        label: 'Como você gostaria de interagir com a IA?',
+        type: 'multiselect',
+        options: [
+          'Perguntas em linguagem natural',
+          'Alertas no celular',
+          'Relatório semanal automático',
+          'Comparativos entre unidades',
+          'Recomendações de ação',
+        ],
+      },
+      {
+        id: 'restricoes',
+        label: 'Restrições importantes (sigilo, compliance, orçamento, prazo)',
+        type: 'textarea',
+      },
+      {
+        id: 'sucesso',
+        label: 'Como saberemos em 90 dias que o sistema deu certo?',
+        type: 'textarea',
+        required: true,
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'coordenacao-regionais',
+    name: 'Coordenação de Regionais',
+    short: 'Regionais',
+    blurb: 'Alinhamento entre unidades e performance local.',
+    accent: '#1e5c4a',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'cobertura',
+        label: 'Quantas regionais / unidades você acompanha?',
+        type: 'text',
+        required: true,
+      },
+      {
+        id: 'dor',
+        label: 'O que mais dificulta comparar e coordenar as regionais hoje?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'indicadores',
+        label: 'Quais indicadores por regional são imprescindíveis?',
+        type: 'textarea',
+      },
+      {
+        id: 'ia_uso',
+        label: 'Como a IA poderia ajudar a coordenação regional?',
+        type: 'multiselect',
+        options: [
+          'Ranking de performance',
+          'Detectar unidade fora do padrão',
+          'Sugerir best practices',
+          'Resumo por regional',
+          'Acompanhar planos de ação',
+          'Comunicação padronizada',
+        ],
+      },
+      {
+        id: 'padronizacao',
+        label: 'O que precisa ser padronizado entre regionais e o que pode variar?',
+        type: 'textarea',
+      },
+      {
+        id: 'comunicacao',
+        label: 'Como flui hoje a comunicação matriz ↔ regional e o que falha?',
+        type: 'textarea',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'supervisor-delivery',
+    name: 'Supervisor de Delivery',
+    short: 'Delivery',
+    blurb: 'Prazo, rota, capacidade e falhas de entrega.',
+    accent: '#2a6b3c',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'rotina',
+        label: 'O que mais consome tempo na operação de delivery?',
+        type: 'multiselect',
+        required: true,
+        options: [
+          'Montagem de rotas',
+          'Atrasos e reentregas',
+          'Falta de capacidade',
+          'Comunicação com clientes',
+          'Controle de equipe',
+          'Incidência / avarias',
+          'Relatórios do dia',
+          'Outro',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'Qual problema de delivery mais impacta o cliente ou o custo?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'tempo_real',
+        label: 'Que informação em tempo real você precisa e ainda não tem?',
+        type: 'textarea',
+      },
+      {
+        id: 'ia_uso',
+        label: 'Onde a IA ajudaria no delivery?',
+        type: 'multiselect',
+        options: [
+          'Prever atrasos',
+          'Otimizar rotas / carga',
+          'Priorizar pedidos críticos',
+          'Alertar gargalos',
+          'Resumo do turno',
+          'Sugestão de alocação de equipe',
+        ],
+      },
+      {
+        id: 'metas',
+        label: 'Quais metas / SLAs de delivery precisam ser monitorados?',
+        type: 'textarea',
+      },
+      {
+        id: 'integracoes',
+        label: 'Apps ou sistemas de delivery já usados',
+        type: 'text',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'supervisor-qualidade',
+    name: 'Supervisor de Qualidade',
+    short: 'Qualidade',
+    blurb: 'Padrões, não conformidades e melhoria contínua.',
+    accent: '#3d6b2a',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'rotina',
+        label: 'Quais atividades de qualidade mais demandam esforço?',
+        type: 'multiselect',
+        required: true,
+        options: [
+          'Inspeções / checklists',
+          'Tratativa de NC',
+          'Auditorias internas',
+          'Reclamações de cliente',
+          'Capacitação da equipe',
+          'Indicadores de qualidade',
+          'Documentação / SOP',
+          'Outro',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'Qual falha de qualidade mais se repete e por quê?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'ia_uso',
+        label: 'Como a IA poderia apoiar a qualidade?',
+        type: 'multiselect',
+        options: [
+          'Detectar padrões de falha',
+          'Priorizar NCs',
+          'Sugerir causa raiz',
+          'Gerar planos corretivos',
+          'Alertar tendência ruim',
+          'Padronizar checklists',
+        ],
+      },
+      {
+        id: 'indicadores',
+        label: 'Quais indicadores de qualidade precisam estar no dashboard?',
+        type: 'textarea',
+      },
+      {
+        id: 'evidencias',
+        label: 'Fotos, formulários ou evidências que o sistema deve coletar',
+        type: 'textarea',
+      },
+      {
+        id: 'integracao_ops',
+        label: 'Como qualidade deve se conectar com delivery, manutenção e regionais?',
+        type: 'textarea',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'marketing',
+    name: 'Marketing',
+    short: 'Marketing',
+    blurb: 'Campanhas, marca, leads e percepção do cliente.',
+    accent: '#0d4f4a',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'rotina',
+        label: 'O que mais ocupa o time de marketing hoje?',
+        type: 'multiselect',
+        required: true,
+        options: [
+          'Campanhas e mídia',
+          'Conteúdo / redes sociais',
+          'CRM / leads',
+          'Pesquisa de mercado',
+          'Eventos / promoções',
+          'Relatórios de performance',
+          'Alinhamento com vendas/ops',
+          'Outro',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'Qual dado de mercado ou operação falta para campanhas melhores?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'ia_uso',
+        label: 'Onde a IA ajudaria o marketing?',
+        type: 'multiselect',
+        options: [
+          'Gerar textos / criativos',
+          'Segmentar público',
+          'Analisar campanhas',
+          'Resumir feedback de clientes',
+          'Sugerir próximos conteúdos',
+          'Alertar queda de performance',
+        ],
+      },
+      {
+        id: 'canais',
+        label: 'Quais canais e ferramentas precisam integrar?',
+        type: 'textarea',
+        placeholder: 'Ex.: Meta Ads, Google, CRM, WhatsApp…',
+      },
+      {
+        id: 'marca',
+        label: 'Regras de marca / tom de voz que a IA deve respeitar',
+        type: 'textarea',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'chefe-manutencao',
+    name: 'Chefe de Manutenção',
+    short: 'Manutenção',
+    blurb: 'Ativos, prevenção, urgências e disponibilidade.',
+    accent: '#4a5c1e',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'rotina',
+        label: 'O que mais consome a equipe de manutenção?',
+        type: 'multiselect',
+        required: true,
+        options: [
+          'Chamados corretivos',
+          'Manutenção preventiva',
+          'Falta de peças',
+          'Priorização de urgências',
+          'Histórico de equipamentos',
+          'Fornecedores externos',
+          'Relatórios / OS',
+          'Outro',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'Qual falha de manutenção mais gera impacto operacional?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'ia_uso',
+        label: 'Como a IA poderia ajudar a manutenção?',
+        type: 'multiselect',
+        options: [
+          'Priorizar OS por impacto',
+          'Prever falhas',
+          'Sugerir preventiva',
+          'Controlar estoque de peças',
+          'Histórico inteligente do ativo',
+          'Resumo diário da equipe',
+        ],
+      },
+      {
+        id: 'ativos',
+        label: 'Quais tipos de ativos / equipamentos precisam estar no sistema?',
+        type: 'textarea',
+      },
+      {
+        id: 'sla',
+        label: 'Quais SLAs de atendimento de manutenção existem hoje?',
+        type: 'textarea',
+      },
+      {
+        id: 'integracoes',
+        label: 'Sistemas ou planilhas usados hoje para OS / ativos',
+        type: 'text',
+      },
+      ...commonClose,
+    ],
+  },
+  {
+    id: 'gestores',
+    name: 'Gestores',
+    short: 'Gestores',
+    blurb: 'Equipe, metas do dia e execução local.',
+    accent: '#1a5548',
+    fields: [
+      ...commonIntro,
+      {
+        id: 'escopo',
+        label: 'Você gestiona qual tipo de área / equipe?',
+        type: 'text',
+        required: true,
+        placeholder: 'Ex.: loja, time operacional, backoffice…',
+      },
+      {
+        id: 'rotina',
+        label: 'No dia a dia, o que mais te tira do foco da gestão?',
+        type: 'multiselect',
+        required: true,
+        options: [
+          'Cobrar tarefas',
+          'Falta de informação',
+          'Retrabalho / planilhas',
+          'Comunicação fragmentada',
+          'Apagar incêndios',
+          'Relatórios manuais',
+          'Alinhamento com outros setores',
+          'Outro',
+        ],
+      },
+      {
+        id: 'dor',
+        label: 'Se o sistema resolvesse UMA coisa para gestores, qual seria?',
+        type: 'textarea',
+        required: true,
+      },
+      {
+        id: 'ia_uso',
+        label: 'Como a IA deveria ajudar o gestor?',
+        type: 'multiselect',
+        options: [
+          'Checklist do dia',
+          'Alertas da equipe',
+          'Resumo de pendências',
+          'Acompanhar metas',
+          'Sugerir ações',
+          'Facilitar comunicação',
+        ],
+      },
+      {
+        id: 'equipe',
+        label: 'Que informações sobre a equipe você precisa ver com frequência?',
+        type: 'textarea',
+      },
+      {
+        id: 'outros_setores',
+        label: 'Com quais setores você mais depende e o que falha nessa interface?',
+        type: 'textarea',
+      },
+      ...commonClose,
+    ],
+  },
+]
+
+export function getDepartment(id: string): Department | undefined {
+  return departments.find((d) => d.id === id)
+}

@@ -1,0 +1,682 @@
+/* Extensões ck-visitas para o formulário — tipografia do hero fica no CSS base */
+
+.ck-form {
+  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
+  --app-tabbar-offset: env(safe-area-inset-bottom, 0px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/*
+  Chips sob o título: o sheet com margin-top negativo cobria a parte de cima.
+  Aqui o hero não faz overlap — os chips ficam inteiros.
+*/
+.ck-form .ck-visitas__stage {
+  overflow: visible;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) var(--ck-pad-x) 16px;
+}
+
+.ck-form .ck-visitas__title {
+  font-size: clamp(1.55rem, 7vw, 2.2rem);
+  line-height: 1.08;
+}
+
+.ck-form .ck-visitas__mark-icon {
+  width: clamp(44px, 12vw, 58px);
+  height: clamp(44px, 12vw, 58px);
+}
+
+.ck-form .ck-visitas__section {
+  flex-shrink: 0;
+}
+
+.ck-form .ck-visitas__sub {
+  margin-top: 8px;
+  margin-bottom: 0;
+  max-width: none;
+}
+
+.ck-form .ck-visitas__metrics {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  margin-bottom: 0;
+  isolation: isolate;
+}
+
+.ck-form .ck-visitas__metric {
+  min-width: 0;
+  padding: 7px 10px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.ck-form .ck-visitas__metric strong {
+  font-size: 1.15rem;
+}
+
+.ck-form .ck-visitas__metric span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ck-form .ck-visitas__sheet {
+  margin-top: 0;
+  border-radius: 22px 22px 0 0;
+  /* Remove sheet's own padding — wizard handles padding */
+  padding: 0;
+  /* grow to fill remaining space */
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  /* clip wizard content to the rounded corners */
+  overflow: hidden;
+}
+
+.ck-form__hero-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* The outer scroll container must NOT scroll — scrolling is delegated to .ck-form__wizard.
+   overflow:clip (not hidden) so the sheet's box-shadow isn't cut off. */
+.ck-form .ck-visitas__scroll {
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* Content container — intro and progress bar stay fixed at top */
+.ck-form__wizard {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  /* Same top-radius as the sheet so content is visually contained */
+  border-radius: 22px 22px 0 0;
+  /* Horizontal padding keeps content inside the rounded edges */
+  padding: 14px var(--ck-pad-x, 16px) calc(12px + var(--app-tabbar-offset, 0px));
+}
+
+
+.ck-form__intro {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgba(20, 32, 72, 0.62);
+  flex-shrink: 0;
+}
+
+.ck-form__progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(20, 32, 72, 0.55);
+  flex-shrink: 0;
+}
+
+.ck-form__bar {
+  height: 6px;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(27, 42, 107, 0.1);
+  flex-shrink: 0;
+}
+
+.ck-form__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ck-orange);
+  transition: width 0.3s ease;
+}
+
+.ck-form__card {
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(27, 42, 107, 0.1);
+  box-shadow: 0 1px 0 rgba(20, 32, 72, 0.04);
+  display: flex;
+  flex-direction: column;
+  /* Occupy leftover space so the input never collapses and actions stay visible */
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ck-form__card-head {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+  flex: 0 0 auto;
+}
+
+.ck-form__num {
+  grid-column: 1;
+  grid-row: 1;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  /* Centre badge only against the question title (row 1) */
+  align-self: center;
+  border-radius: 11px;
+  background: var(--ck-orange);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+
+.ck-form__card-copy {
+  display: contents;
+}
+
+.ck-form__q {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0;
+  font-size: clamp(0.95rem, 3.8vw, 1.08rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ck-ink);
+  align-self: center;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.ck-form__req {
+  margin-left: 4px;
+  color: var(--ck-orange);
+}
+
+.ck-form__card-head .ck-form__hint {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 4px;
+  line-height: 1.4;
+  color: rgba(20, 32, 72, 0.55);
+}
+
+.ck-form__hint {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: rgba(20, 32, 72, 0.55);
+}
+
+.ck-form__field {
+  margin-top: 14px;
+  flex: 1 1 auto;
+  min-height: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+
+/* Hide scrollbar visually on field area */
+.ck-form__field::-webkit-scrollbar { display: none; }
+.ck-form__field { scrollbar-width: none; }
+
+.ck-form__input,
+.ck-form__textarea,
+.ck-form__select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(27, 42, 107, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ck-ink);
+  font-family: inherit;
+  /* 16px evita o zoom automático do iOS ao focar o campo */
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ck-form__textarea {
+  flex: 1 1 auto;
+  min-height: 6.5rem;
+  resize: none;
+}
+
+.ck-form__input:focus,
+.ck-form__textarea:focus,
+.ck-form__select:focus {
+  outline: none;
+  border-color: var(--ck-orange);
+  box-shadow: 0 0 0 3px rgba(232, 82, 10, 0.16);
+}
+
+.ck-form__scale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.ck-form__scale-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(27, 42, 107, 0.14);
+  background: #fff;
+  color: var(--ck-ink);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ck-form__scale-btn.is-on {
+  border-color: var(--ck-orange);
+  background: var(--ck-orange);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(232, 82, 10, 0.28);
+}
+
+.ck-form__checks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.ck-form__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(27, 42, 107, 0.1);
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.ck-form__check > span:last-child {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  padding-top: 1px;
+}
+
+.ck-form__check.is-on {
+  border-color: rgba(232, 82, 10, 0.45);
+  background: rgba(232, 82, 10, 0.08);
+}
+
+/* Radio circle icon for single-select option cards */
+.ck-form__radio-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 2px solid rgba(27, 42, 107, 0.25);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.ck-form__radio-icon.is-on {
+  border-color: var(--ck-orange);
+  background: var(--ck-orange);
+}
+
+.ck-form__radio-icon.is-on::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Custom in-DOM Select Dropdown */
+.ck-form__select-custom {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ck-form__select-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1.5px solid rgba(27, 42, 107, 0.12);
+  border-radius: 12px;
+  background: #fff;
+  color: rgba(20, 32, 72, 0.55);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.ck-form__select-trigger.has-value {
+  color: var(--ck-ink);
+}
+
+.ck-form__select-trigger:focus,
+.ck-form__select-trigger.is-open {
+  outline: none;
+  border-color: var(--ck-orange);
+  box-shadow: 0 0 0 3px rgba(232, 82, 10, 0.16);
+}
+
+.ck-form__select-dropdown {
+  margin-top: 6px;
+  width: 100%;
+  max-width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  background: #fff;
+  border: 1.5px solid rgba(27, 42, 107, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 26, 69, 0.15);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.ck-form__select-option {
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid rgba(27, 42, 107, 0.06);
+  background: transparent;
+  color: var(--ck-ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  white-space: normal;
+  word-break: break-word;
+  box-sizing: border-box;
+  transition: background-color 0.15s;
+}
+
+.ck-form__select-option:last-child {
+  border-bottom: 0;
+}
+
+.ck-form__select-option:hover,
+.ck-form__select-option.is-selected {
+  background: rgba(232, 82, 10, 0.08);
+  color: var(--ck-orange);
+  font-weight: 700;
+}
+
+.ck-form__error {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #b91c1c;
+}
+
+.ck-form__actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: 14px;
+  flex: 0 0 auto;
+}
+
+.ck-form__btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ck-form__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ck-form__btn--ghost {
+  flex: 0 1 34%;
+  min-width: 5.5rem;
+  max-width: 8.5rem;
+  padding-inline: 12px;
+  background: rgba(27, 42, 107, 0.06);
+  color: var(--ck-navy);
+  border: 1px solid rgba(27, 42, 107, 0.12);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ck-form__btn--ghost:hover:not(:disabled) {
+  background: rgba(27, 42, 107, 0.12);
+  border-color: rgba(27, 42, 107, 0.28);
+}
+
+.ck-form__btn--primary {
+  background: var(--ck-orange);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(232, 82, 10, 0.28);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.ck-form__btn--primary:hover:not(:disabled) {
+  background: #cf4909;
+}
+
+.ck-form__btn--primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.ck-form__banner {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.85rem;
+  font-weight: 650;
+  flex-shrink: 0;
+}
+
+.ck-form__done {
+  text-align: center;
+  padding: 8px 4px 12px;
+}
+
+.ck-form__done-mark {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(232, 82, 10, 0.12);
+  color: var(--ck-orange);
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.ck-form__done h2 {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(1.6rem, 7vw, 2rem);
+  font-weight: 700;
+  color: var(--ck-ink);
+  letter-spacing: -0.02em;
+}
+
+.ck-form__done p {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgba(20, 32, 72, 0.65);
+}
+
+.ck-form__steps {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(27, 42, 107, 0.05);
+  border: 1px solid rgba(27, 42, 107, 0.08);
+  text-align: left;
+}
+
+.ck-form__steps strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ck-orange);
+}
+
+.ck-form__steps ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+
+.ck-form__steps li {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--ck-ink);
+  font-weight: 600;
+}
+
+.ck-form__steps li:last-child {
+  margin-bottom: 0;
+}
+
+.ck-form__empty,
+.ck-form__loading {
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: rgba(20, 32, 72, 0.55);
+}
+
+@media (max-width: 380px) {
+  .ck-form__actions {
+    flex-wrap: wrap;
+  }
+
+  .ck-form__btn--ghost {
+    flex: 1 1 100%;
+    max-width: none;
+    order: 2;
+  }
+
+  .ck-form__btn--primary {
+    flex: 1 1 100%;
+    order: 1;
+  }
+}
+
+@media (max-height: 700px) {
+  .ck-form .ck-visitas__stage {
+    padding-bottom: 12px;
+  }
+
+  .ck-form .ck-visitas__title {
+    font-size: clamp(1.35rem, 6.2vw, 1.75rem);
+  }
+
+  .ck-form .ck-visitas__mark-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ck-form .ck-visitas__sub {
+    margin-top: 6px;
+    font-size: 0.8rem;
+  }
+
+  .ck-form .ck-visitas__metric strong {
+    font-size: 1rem;
+  }
+}
+
+@media (max-height: 560px) {
+  .ck-form .ck-visitas__metrics,
+  .ck-form .ck-visitas__sub {
+    display: none;
+  }
+
+  .ck-form .ck-visitas__title br {
+    display: none;
+  }
+
+  .ck-form .ck-visitas__title {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .ck-form__field {
+    min-height: 4.5rem;
+  }
+}
+
+@media (min-width: 720px) {
+  .ck-form {
+    max-width: 480px;
+    margin-inline: auto;
+    border-left: 1px solid rgba(27, 42, 107, 0.08);
+    border-right: 1px solid rgba(27, 42, 107, 0.08);
+  }
+}
